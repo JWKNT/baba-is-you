@@ -108,9 +108,8 @@ to at least three digits. Do not add them to `levels.json` or use level IDs.
 Build and test as usual. Secret hunts appear in one native **Secret hunting**
 disclosure and use the existing player, notes, playback controls and history,
 including `#secret-hunt-001` links. Native MP4 links and all notes remain available
-without JavaScript. The introduction reports level recordings and secret hunts
-separately; hunts never increase the level count. Latest follows the newest
-recording date across both collections. Keep browser QA and media-first release
+without JavaScript. The page shows no count line, notes about the recordings or
+footer. Keep browser QA and media-first release
 checks for both kinds of recording.
 
 ## Catalogue contract

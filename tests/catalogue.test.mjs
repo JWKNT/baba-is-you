@@ -23,10 +23,9 @@ test('all recording identities are distinct and media files fit the repository l
  assert.equal(new Set(recordings.map(l=>l.id)).size,recordings.length);
  for(const l of recordings)assert.ok(availability.bytes(l.file)<100*1024*1024);
 });
-test('the visible level count excludes secret hunts and each hunt has native notes',()=>{
+test('the page shows no count line, notes about the recordings or footer, and each hunt has native notes',()=>{
  const html=readFileSync(new URL('index.html',root),'utf8');
- assert.ok(html.includes(`${levels.length} level ${levels.length===1?'recording':'recordings'}`));
- if(secretHunts.length)assert.ok(html.includes(`${secretHunts.length} secret ${secretHunts.length===1?'hunt':'hunts'}`));
+ assert.doesNotMatch(html,/class="intro"|collection-note|<footer/);
  for(const hunt of secretHunts)assert.ok(html.includes(`<details data-notes-id="${hunt.id}">`));
 });
 

@@ -49,7 +49,8 @@
     }
 
     status.className = 'sr-only';
-    status.textContent = announce ? `Selected ${label.charAt(0).toLowerCase() + label.slice(1)}: ${row.dataset.title}.` : '';
+    const spokenLabel = label.replace(/^(Level|Secret hunt) /, part => part.toLowerCase());
+    status.textContent = announce ? `Selected ${spokenLabel}: ${row.dataset.title}.` : '';
     const title = row.dataset.title === 'Baba Is You' ? label : row.dataset.title;
     document.title = `${title} — Baba Is You · jehlp.net`;
   }

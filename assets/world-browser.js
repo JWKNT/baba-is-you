@@ -14,7 +14,9 @@
     if (list.scrollHeight > list.clientHeight) {
       const view = list.getBoundingClientRect();
       const item = row.getBoundingClientRect();
-      if (item.top < view.top || item.bottom > view.bottom) {
+      const heading = row.closest?.('[data-world]')?.querySelector('summary');
+      const inset = heading && getComputedStyle(heading).position === 'sticky' ? heading.offsetHeight : 0;
+      if (item.top < view.top + inset || item.bottom > view.bottom) {
         list.scrollTop += item.top - view.top - (list.clientHeight - item.height) / 2;
       }
     }

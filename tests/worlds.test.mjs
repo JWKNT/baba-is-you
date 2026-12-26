@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
-import {levelIdentity, groupLevels, renderWorlds} from '../lib/worlds.mjs';
+import {levelIdentity, groupLevels, renderWorlds, worldLabel} from '../lib/worlds.mjs';
 
 test('world names, extras, letter levels and opening numbers are derived without mutating records', () => {
   const level = {number: 63, title: 'Fall A — Literacy'};
@@ -15,6 +15,13 @@ test('world names, extras, letter levels and opening numbers are derived without
   assert.equal(levelIdentity({...level, world:'Custom'}).world, 'Custom');
   assert.throws(() => levelIdentity({...level, world: {}}), /Invalid/);
   assert.deepEqual(level, {number:63, title:'Fall A — Literacy'});
+});
+
+test('the player label matches the world code, even when the recording index differs', () => {
+  const sample = {number: 34, world: 'The Lake', code: 'Extra 2', title: 'Return'};
+  assert.equal(worldLabel(sample), 'The Lake · Extra 2');
+  assert.equal(worldLabel({...sample, code: 'Map', name: 'Map'}), 'The Lake');
+  assert.match(renderWorlds([{...sample, world: 'A & B', seconds: 20}]), /data-label="A &amp; B · Extra 2"/);
 });
 
 test('all real recordings preserve order, identity, native links and full player titles', () => {

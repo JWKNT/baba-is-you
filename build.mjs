@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
-import {escape, duration, levelNumber, validateLevels, validateSecretHunts} from './lib/catalogue.mjs';
+import {escape, duration, validateLevels, validateSecretHunts} from './lib/catalogue.mjs';
 import {renderNotes} from './lib/notes.mjs';
-import {renderWorlds} from './lib/worlds.mjs';
+import {renderWorlds, worldLabel} from './lib/worlds.mjs';
 import {renderSecretHunts} from './lib/secret-hunts.mjs';
 import {ruleDivider} from './lib/ornament.mjs';
 import {mediaAvailability} from './lib/archived-media.mjs';
@@ -29,14 +29,14 @@ writeFileSync(new URL('./index.html',import.meta.url),`<!doctype html>
 <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
 <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
 <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
-<link rel="stylesheet" href="assets/styles.css?v=20261225d"><script src="assets/playback-speed.js?v=20260906-speed" defer></script><script src="assets/world-browser.js?v=20261225" defer></script><script src="assets/player.js?v=20261225b" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=20261225e"><script src="assets/playback-speed.js?v=20260906-speed" defer></script><script src="assets/world-browser.js?v=20261225e" defer></script><script src="assets/player.js?v=20261225e" defer></script>
 </head><body data-site-tone="ochre">
 <a href="#player" class="skip-link">Skip to video</a>
 <header class="site-header site-header--identity"><div class="site-brand"><img class="site-mark" src="https://jehlp.net/site-theme/v2/marks/baba-is-you.png" width="32" height="32" alt=""><h1 class="site-title">Baba Is You</h1></div><nav aria-label="Page links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav></header>
 <main class="page-shell">
 <div class="catalogue">
 <section class="player-section" aria-labelledby="playing-title" id="player" tabindex="-1">
- <div class="player-heading"><span id="playing-number" class="level-label">Level ${levelNumber(first.number)}</span><h2 id="playing-title">${escape(first.title)}</h2><span id="playing-duration">${duration(first.seconds)}</span></div>
+ <div class="player-heading"><span id="playing-number" class="level-label">${escape(worldLabel(first))}</span><h2 id="playing-title">${escape(first.title)}</h2><span id="playing-duration">${duration(first.seconds)}</span></div>
  <video id="video" controls playsinline controlslist="nodownload" preload="metadata" poster="${first.poster}" width="1680" height="960" aria-labelledby="playing-title"><source src="${first.file}" type="video/mp4">Your browser cannot play this video. Choose a recording to open it directly.</video>
  <div class="playback-tools"><div class="playback-speed ui-segmented" role="group" aria-label="Playback speed" data-playback-speed="video" hidden>${speeds}</div><div id="clip-navigation" class="ui-segmented" role="group" aria-label="Browse recordings" hidden><button type="button" id="previous-clip"><span aria-hidden="true">←</span> Previous</button><button type="button" id="next-clip">Next <span aria-hidden="true">→</span></button></div></div>
  <p class="speed-status" data-playback-speed-status="video" role="status" aria-live="polite"></p>

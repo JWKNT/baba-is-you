@@ -2,7 +2,7 @@
 .catalogue { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(19rem, 1fr); grid-template-rows: auto 1fr; gap: 1.3rem clamp(1.5rem, 3vw, 2.5rem); align-items: start; margin-top: 1.5rem; }
 .player-section { min-width: 0; scroll-margin-top: 1rem; }
 .player-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; min-height: 3rem; padding-bottom: .75rem; }
-.level-label { color: var(--muted-strong); padding-right: .8rem; border-right: 1px solid var(--line-strong); font: var(--text-ui)/1.4 var(--mono); white-space: nowrap; }
+.level-label { padding-right: .8rem; border-right: 1px solid var(--line-strong); font: 700 1rem/1.4 var(--display); color: var(--blue-dark); overflow-wrap: anywhere; }
 .player-heading h2 { margin: 0; font: 700 1.65rem/1.2 var(--display); letter-spacing: -.015em; overflow-wrap: anywhere; }
 video { display: block; width: 100%; height: auto; aspect-ratio: 1680 / 960; background: #131419; }
 .playback-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; margin-top:.8rem; }
@@ -34,6 +34,10 @@ video { display: block; width: 100%; height: auto; aspect-ratio: 1680 / 960; bac
   /* Leave the player title in view when a recording URL targets a list row. */
   :root:has(.level-list li:target) { scroll-padding-top: 9.25rem; }
   .level-list li { scroll-margin-top: 10rem; }
+  /* Long worlds can take several screens. Keep their names with the rows. */
+  .world-group[open] > summary { position: sticky; top: 0; z-index: 1; background: var(--paper); }
+  .world-group[open].has-current > summary { border-bottom-color: var(--blue); }
+  .level-link { scroll-margin-block-start: 4rem; }
   #worlds { max-height: max(26rem, calc(100dvh - 10rem)); overflow-y: auto; scrollbar-gutter: stable; }
 }
 .world-group { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line-strong); }

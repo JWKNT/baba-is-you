@@ -1,11 +1,16 @@
 :root { --page: 74rem; } /* shared header frame */
-.catalogue { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(19rem, 1fr); grid-template-rows: auto 1fr; gap: 1.35rem clamp(1.5rem, 3vw, 2.5rem); align-items: start; margin-top: 1.5rem; }
+.catalogue { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(19rem, 1fr); grid-template-rows: auto 1fr; gap: 1.05rem clamp(1.5rem, 3vw, 2.5rem); align-items: start; margin-top: 1.5rem; }
 .player-section { min-width: 0; scroll-margin-top: 1rem; }
 .player-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; min-height: 3rem; padding-bottom: .75rem; }
-.level-label { color: var(--muted); font: var(--text-ui)/1.4 var(--ui, var(--serif)); white-space: nowrap; }
+.level-label { color: var(--blue-dark); font: var(--text-ui)/1.4 var(--ui, var(--serif)); white-space: nowrap; }
 .player-heading h2 { margin: 0; font-weight: 700; font-size: 1.55rem; overflow-wrap: anywhere; }
 video { display: block; width: 100%; height: auto; aspect-ratio: 1680 / 960; background: #131419; }
 .playback-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; margin-top:.8rem; }
+#clip-navigation { margin-inline-start: auto; }
+#clip-navigation button { display: inline-flex; align-items: center; gap: .6rem; }
+#clip-navigation button span { color: var(--blue); font: 1rem/1 var(--mono); }
+#clip-navigation button:disabled { opacity: .56; cursor: default; }
+#clip-navigation[hidden] { display: none; }
 .playback-speed { row-gap: .4rem; }
 .playback-speed > button { font-variant-numeric: tabular-nums; }
 .speed-status:empty { display: none; }
@@ -57,7 +62,7 @@ video { display: block; width: 100%; height: auto; aspect-ratio: 1680 / 960; bac
 .level-notes { min-width: 0; border-top: 1px solid var(--line-strong); padding-top: 1rem; }
 .level-notes h2 { margin: 0; font: 700 1.3rem/1.4 var(--display); }
 .level-notes h3 { margin: 1rem 0 .25rem; color: var(--muted-strong); font: 700 var(--text-ui)/1.5 var(--ui, var(--serif)); }
-.level-notes p { margin: 0; font: 1rem/1.6 var(--reading, var(--serif)); overflow-wrap: anywhere; }
+.level-notes p { text-align: start; text-wrap: pretty; margin: 0; font: 1rem/1.6 var(--reading, var(--serif)); overflow-wrap: anywhere; }
 .level-notes details { border: 0; padding: 0; }
 .level-notes summary { padding: .6rem 0; cursor: pointer; font: 1rem/1.5 var(--serif); }
 .level-notes[data-enhanced] summary { display: none; }

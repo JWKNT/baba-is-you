@@ -7,12 +7,24 @@
   const rows = [...document.querySelectorAll('[data-level]')];
   const notes = document.querySelector('#level-notes');
   const panels = notes ? [...notes.querySelectorAll('[data-notes-id]')] : [];
+  const navigation = document.querySelector('#clip-navigation');
+  const previous = document.querySelector('#previous-clip');
+  const next = document.querySelector('#next-clip');
   let selected = null;
+
+  function labelButton(button, row, direction) {
+    button.disabled = !row;
+    button.title = row ? row.dataset.title : '';
+    button.setAttribute('aria-label', direction + ' recording' + (row ? ', ' + row.dataset.title : ''));
+  }
 
   function select(row, announce = false) {
     if (row) window.BabaWorldBrowser?.reveal(row);
     if (!row || row === selected) return;
     selected = row;
+    const index = rows.indexOf(row);
+    labelButton(previous, rows[index - 1], 'Previous');
+    labelButton(next, rows[index + 1], 'Next');
     if (notes) notes.dataset.enhanced = 'true';
     for (const panel of panels) {
       panel.hidden = panel.dataset.notesId !== row.dataset.level;
@@ -36,17 +48,33 @@
       else watch.removeAttribute('aria-current');
     }
 
+    status.className = 'sr-only';
     status.textContent = announce ? `Selected ${label.charAt(0).toLowerCase() + label.slice(1)}: ${row.dataset.title}.` : '';
-    document.title = `${row.dataset.title} — Baba Is You · jehlp.net`;
+    const title = row.dataset.title === 'Baba Is You' ? label : row.dataset.title;
+    document.title = `${title} — Baba Is You · jehlp.net`;
   }
+
+  function choose(row) {
+    select(row, true);
+    const hash = `#${row.dataset.level}`;
+    if (location.hash !== hash) history.pushState(null, '', hash);
+  }
+
+  for (const [button, offset] of [[previous, -1], [next, 1]]) {
+    button.addEventListener('click', () => {
+      const row = rows[rows.indexOf(selected) + offset];
+      if (!row) return;
+      choose(row);
+      if (button.disabled) (button === next ? previous : next).focus({preventScroll: true});
+    });
+  }
+  navigation.hidden = rows.length < 2;
 
   for (const row of rows) {
     row.querySelector('[data-watch]').addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      select(row, true);
-      const hash = `#${row.dataset.level}`;
-      if (location.hash !== hash) history.pushState(null, '', hash);
+      choose(row);
       player.focus({preventScroll: true});
       player.scrollIntoView({block: 'nearest', behavior: 'instant'});
     });
@@ -63,6 +91,7 @@
   fromHash();
 
   video.addEventListener('error', () => {
+    status.className = '';
     status.textContent = 'This clip could not be loaded. Reload the page or choose another recording.';
   });
 

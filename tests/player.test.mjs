@@ -67,7 +67,8 @@ function setup({hash = '', explicitNumber = '2', secretHunt = false} = {}) {
   const nodes = {
     '#video': video, '#player-status': status, '#level-notes': notes,
     '#playing-title': element(), '#playing-number': element(),
-    '#playing-duration': element(),
+    '#playing-duration': element(), '#clip-navigation': element({hidden: true}),
+    '#previous-clip': element({focus() {}}), '#next-clip': element({focus() {}}),
     '#player': element({focus() { calls.focus++; }, scrollIntoView() { calls.scroll++; }})
   };
   const document = {
@@ -230,4 +231,22 @@ test('secret hunts share selection and notes while retaining their own labels an
   assert.equal(page.panels[1].hidden, true);
   assert.equal(page.calls.play, 0);
   assert.equal(page.click(2, {metaKey:true}).defaultPrevented, false);
+});
+
+test('adjacent controls follow catalogue order across secret hunts and history', () => {
+  const page = setup({hash: '#level-02', secretHunt: true});
+  const next = page.nodes['#next-clip'];
+  const previous = page.nodes['#previous-clip'];
+  assert.equal(page.nodes['#clip-navigation'].hidden, false);
+  assert.equal(next.getAttribute('aria-label'), 'Next recording, Map transformation');
+  next.dispatch('click');
+  assert.equal(next.disabled, true);
+  assert.equal(page.panels[2].open, true);
+  previous.dispatch('click');
+  assert.equal(next.disabled, false);
+  assert.equal(page.panels[1].open, true);
+  assert.deepEqual(page.calls.history, ['#secret-hunt-001', '#level-02']);
+  page.navigate('');
+  assert.equal(previous.disabled, true);
+  assert.equal(page.calls.play, 0);
 });

@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const list = document.getElementById('worlds');
   const groups = [...document.querySelectorAll('[data-world]')];
   const entries = groups.map(group => ({group, rows: [...group.querySelectorAll('[data-level]')]}));
   window.BabaWorldBrowser = {reveal(row) {
@@ -7,6 +8,15 @@
       const selected = rows.includes(row);
       group.classList.toggle('has-current', selected);
       if (selected) group.open = true;
+    }
+    // Deep links and history can select a world outside the visible list.
+    // Move only the list so the video stays where the user left it.
+    if (list.scrollHeight > list.clientHeight) {
+      const view = list.getBoundingClientRect();
+      const item = row.getBoundingClientRect();
+      if (item.top < view.top || item.bottom > view.bottom) {
+        list.scrollTop += item.top - view.top - (list.clientHeight - item.height) / 2;
+      }
     }
   }};
 

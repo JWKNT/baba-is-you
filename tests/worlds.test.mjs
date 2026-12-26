@@ -38,10 +38,10 @@ test('500 recordings use the same renderer, with escaped labels and no fixed gro
   assert.ok(html.includes('Name &lt;499&gt;'));
 });
 
-function setup() {
+function setup(list = {}) {
   const groups = [0,1,2].map(i => ({open:i===0, rows:[{},{}], querySelectorAll(){return this.rows;}, classList:{toggle(){}}}));
   const window = {listeners:{},addEventListener(name,fn){this.listeners[name]=fn;}};
-  runInNewContext(readFileSync(new URL('../assets/world-browser.js', import.meta.url),'utf8'), {window,document:{querySelectorAll:()=>groups}});
+  runInNewContext(readFileSync(new URL('../assets/world-browser.js', import.meta.url),'utf8'), {window,document:{querySelectorAll:()=>groups,getElementById:()=>list}});
   return {groups,window};
 }
 
@@ -49,6 +49,19 @@ test('selection reveals its world without depending on a search form', () => {
   const p=setup();p.window.BabaWorldBrowser.reveal(p.groups[2].rows[0]);
   assert.equal(p.groups[2].open,true);
   assert.equal(p.groups[0].open,true);
+});
+
+test('a deep link reveals its row inside the list without scrolling the page', () => {
+  const list = {scrollTop: 0, scrollHeight: 1600, clientHeight: 300,
+    getBoundingClientRect: () => ({top: 120, bottom: 420})};
+  const p = setup(list);
+  const row = p.groups[2].rows[0];
+  row.getBoundingClientRect = () => ({top: 870, bottom: 910, height: 40});
+  p.window.BabaWorldBrowser.reveal(row);
+  assert.equal(list.scrollTop, 620);
+  row.getBoundingClientRect = () => ({top: 250, bottom: 290, height: 40});
+  p.window.BabaWorldBrowser.reveal(row);
+  assert.equal(list.scrollTop, 620);
 });
 
 test('print temporarily reveals all worlds and restores disclosure state', () => {

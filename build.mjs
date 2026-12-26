@@ -29,7 +29,7 @@ writeFileSync(new URL('./index.html',import.meta.url),`<!doctype html>
 <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
 <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
 <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
-<link rel="stylesheet" href="assets/styles.css?v=20261129-plain"><script src="assets/playback-speed.js?v=20260906-speed" defer></script><script src="assets/world-browser.js?v=20260906-tiles" defer></script><script src="assets/player.js?v=20260910-secret-hunts" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=20261225"><script src="assets/playback-speed.js?v=20260906-speed" defer></script><script src="assets/world-browser.js?v=20261225" defer></script><script src="assets/player.js?v=20260910-secret-hunts" defer></script>
 </head><body data-site-tone="ochre">
 <a href="#player" class="skip-link">Skip to video</a>
 <header class="site-header site-header--identity"><div class="site-brand"><img class="site-mark" src="https://jehlp.net/site-theme/v2/marks/baba-is-you.png" width="32" height="32" alt=""><h1 class="site-title">Baba Is You</h1></div><nav aria-label="Page links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav></header>
@@ -42,12 +42,10 @@ writeFileSync(new URL('./index.html',import.meta.url),`<!doctype html>
  <p class="speed-status" data-playback-speed-status="video" role="status" aria-live="polite"></p>
  <p id="player-status" role="status" aria-live="polite"></p>
 </section>
-<div class="recording-context">
-${renderNotes(levels, secretHunts,raw)}
 <section class="level-section" aria-label="Recordings by world and secret hunting">
 ${ruleDivider}
-<div id="worlds">${worlds}${secretHunts.length ? `\n${renderSecretHunts(secretHunts)}` : ''}</div></section>
-</div>
+<div id="worlds" role="region" aria-label="Level list" tabindex="0">${worlds}${secretHunts.length ? `\n${renderSecretHunts(secretHunts)}` : ''}</div></section>
+${renderNotes(levels, secretHunts,raw)}
 </div>
 </main>
 </body></html>\n`);

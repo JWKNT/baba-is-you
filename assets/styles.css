@@ -1,5 +1,5 @@
 :root { --page: 74rem; } /* shared header frame */
-.catalogue { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(19rem, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; margin-top: 1.5rem; }
+.catalogue { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(19rem, 1fr); grid-template-rows: auto 1fr; gap: 1.35rem clamp(1.5rem, 3vw, 2.5rem); align-items: start; margin-top: 1.5rem; }
 .player-section { min-width: 0; scroll-margin-top: 1rem; }
 .player-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; min-height: 3rem; padding-bottom: .75rem; }
 .level-label { color: var(--muted); font: var(--text-ui)/1.4 var(--ui, var(--serif)); white-space: nowrap; }
@@ -15,43 +15,63 @@ video { display: block; width: 100%; height: auto; aspect-ratio: 1680 / 960; bac
 #player-status { font: var(--text-ui)/1.5 var(--ui, var(--serif)); color: var(--muted-strong); }
 .level-list { list-style:none; padding:0; margin:0; }
 .level-list li { border-bottom:1px solid var(--line); }
-.level-link { display:grid; grid-template-columns:minmax(2ch,max-content) minmax(0,1fr) auto; align-items:baseline; gap:.75rem; padding:.9rem .25rem .9rem 0; color:var(--ink); text-decoration:none; }
+.level-link { display:grid; grid-template-columns:minmax(2ch,max-content) minmax(0,1fr) auto; align-items:baseline; gap:.75rem; padding:.48rem .55rem; color:var(--ink); text-decoration:none; }
 .level-link:hover .level-name { text-decoration:underline; text-underline-offset:.18em; }
-.level-link[aria-current="true"] { color:var(--blue-dark); }
+.level-link:hover { background: var(--surface); }
+.level-link[aria-current="true"] { color: var(--blue-dark); background: var(--surface-blue); border-left: 2px solid var(--blue); padding-left: calc(.55rem - 2px); }
 .level-link[aria-current="true"] .level-number { color:var(--blue); font-weight:700; }
 .level-link[aria-current="true"] .level-name { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.22em; }
 .level-number, .duration { font:var(--text-ui)/1.6 var(--mono); color:var(--muted); }
 .level-name { font-size:1rem; line-height:1.4; overflow-wrap:anywhere; }
-.level-section { min-width: 0; }
+.level-section { min-width: 0; grid-column: 2; grid-row: 1 / 3; }
+#worlds { position: relative; padding: .25rem; }
+@media screen and (min-width: 851px) {
+  /* Leave the player title in view when a recording URL targets a list row. */
+  :root:has(.level-list li:target) { scroll-padding-top: 9.25rem; }
+  .level-list li { scroll-margin-top: 10rem; }
+  #worlds { max-height: max(26rem, calc(100dvh - 10rem)); overflow-y: auto; scrollbar-gutter: stable; }
+}
 .world-group { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line-strong); }
-.world-group > summary { display: flex; align-items: baseline; gap: .7rem; padding: 1rem 0; cursor: pointer; list-style: none; font: 1.1rem/1.4 var(--serif); }
+.world-group > summary { display: flex; align-items: baseline; gap: .7rem; padding: .75rem .55rem; cursor: pointer; list-style: none; font: 1.1rem/1.4 var(--serif); }
 .world-group > summary::-webkit-details-marker { display: none; }
 .world-group > summary::after { content: ''; width: .4rem; height: .4rem; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); flex: 0 0 .4rem; align-self: center; margin: 0 .3rem .2rem; }
 .world-group[open] > summary::after { transform: rotate(225deg); margin-bottom: -.2rem; }
 .world-count { margin-left: auto; color: var(--muted); font: var(--text-ui)/1.4 var(--mono); }
 .world-group.has-current > summary .world-name { color: var(--blue-dark); }
-.world-group .level-list { padding: 0 0 .5rem .7rem; }
+.world-group .level-list { padding: 0 0 .5rem; }
 .world-group .level-list li:last-child { border-bottom: 0; }
 .world-group .level-number { white-space: nowrap; }
 @media print { .world-group { break-inside:auto; } .world-group > summary { break-after:avoid; } }
-@media(max-width: 850px) { .catalogue { grid-template-columns:minmax(0,1fr); gap:1.7rem; } .player-heading h2 { font-size:1.4rem; } }
+@media(max-width: 850px) { .catalogue { grid-template-columns:minmax(0,1fr); gap:1.7rem; grid-template-rows:auto; } .level-section { grid-column:auto; grid-row:auto; } .level-notes[data-enhanced] { grid-row: 2; } .player-heading h2 { font-size:1.4rem; } }
 @media print { video,.playback-tools,.speed-status,[data-theme-toggle] { display:none; } .catalogue { display:block; } .level-section { margin-top:1rem; } }
 
 @media(max-width:500px) { .level-link { grid-template-columns:minmax(2ch,max-content) minmax(0,1fr); gap:.1rem .6rem; } .level-link .duration { grid-column:2; } }
 
-.rule-divider { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:1rem; margin:0 0 .4rem; color:var(--muted); }
+.rule-divider { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:1rem; min-height: 2.25rem; margin: 0; color:var(--muted); }
 .rule-divider::before,.rule-divider::after { content:""; height:1px; background:var(--line-strong); }
 .rule-divider svg { display:block; width:4.5rem; height:1.5rem; background:transparent; }
 .rule-divider-center { stroke:currentColor; }
 @media print { .rule-divider { display:none; } }
 
-.recording-context { min-width: 0; }
-.level-notes { margin: 0 0 1.8rem; }
-.level-notes h2 { margin: 0 0 1.1rem; font: 700 1.3rem/1.4 var(--serif); }
+
+.level-notes { min-width: 0; border-top: 1px solid var(--line-strong); padding-top: 1rem; }
+.level-notes h2 { margin: 0; font: 700 1.3rem/1.4 var(--display); }
 .level-notes h3 { margin: 1rem 0 .25rem; color: var(--muted-strong); font: 700 var(--text-ui)/1.5 var(--ui, var(--serif)); }
 .level-notes p { margin: 0; font: 1rem/1.6 var(--reading, var(--serif)); overflow-wrap: anywhere; }
 .level-notes details { border: 0; padding: 0; }
 .level-notes summary { padding: .6rem 0; cursor: pointer; font: 1rem/1.5 var(--serif); }
 .level-notes[data-enhanced] summary { display: none; }
 .level-notes [hidden] { display: none; }
+@media screen and (min-width: 42rem) {
+  .level-notes[data-enhanced] details[open]::details-content {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: .65rem 1.5rem;
+    margin-top: .85rem;
+  }
+  @supports selector(::details-content) {
+    .level-notes[data-enhanced] h3 { margin: 0; }
+  }
+}
 @media print { .level-notes { break-inside: avoid; } }

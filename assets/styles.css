@@ -61,6 +61,21 @@ video { display: block; width: 100%; height: auto; aspect-ratio: 1680 / 960; bac
     }
   }
 }
+/* Use a recording's actual poster when the list has space for the image,
+   level code, title and duration. Keep the text-only layout at larger zoom. */
+.level-poster { display: none; }
+@media screen and (min-width: 851px) {
+  @supports (grid-template-columns: subgrid) {
+    @container (min-width: 22rem) {
+      .world-group .level-list {
+        grid-template-columns: 3.9375rem max-content minmax(0, 1fr) max-content;
+        column-gap: .65rem;
+      }
+      .level-list .level-link { align-items: center; padding-block: .38rem; }
+      .level-poster { display: block; width: 100%; height: auto; aspect-ratio: 7 / 4; object-fit: contain; background: #131419; }
+    }
+  }
+}
 .world-group .level-list { padding: 0 0 .5rem; }
 .world-group .level-list li:last-child { border-bottom: 0; }
 .world-group .level-number { white-space: nowrap; }

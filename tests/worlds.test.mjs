@@ -26,6 +26,8 @@ test('all real recordings preserve order, identity, native links and full player
   for (const group of groups) assert.deepEqual(group.levels.map(l => l.id), levels.filter(l => levelIdentity(l).world === group.name).map(l => l.id));
   const html = renderWorlds(levels);
   for (const l of levels) assert.ok(html.includes(`href="${l.file}" data-watch`));
+  const posters = [...html.matchAll(/<img class="level-poster" src="([^"]+)" alt=""[^>]*loading="lazy"/g)];
+  assert.deepEqual(posters.map(m => m[1]), groups.flatMap(g => g.levels.map(l => l.poster)));
   assert.equal((html.match(/data-world open/g) || []).length, 1);
   assert.equal(JSON.stringify(levels), original);
 });

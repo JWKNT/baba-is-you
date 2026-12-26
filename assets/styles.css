@@ -100,7 +100,17 @@ video { display: block; width: 100%; height: auto; aspect-ratio: 1680 / 960; bac
 .level-notes h2 { display: flex; align-items: center; gap: 1rem; margin: 0; font: 700 1.3rem/1.4 var(--display); }
 .level-notes h2::after { content: ""; height: 1px; flex: 1; background: var(--line-strong); }
 .level-notes h3 { margin: 1rem 0 .25rem; color: var(--muted-strong); font: 700 var(--text-ui)/1.5 var(--ui, var(--serif)); }
-.level-notes p { text-align: start; text-wrap: pretty; margin: 0; font: 1rem/1.6 var(--reading, var(--serif)); overflow-wrap: anywhere; }
+.note-rule {
+  padding: .03em .25em .08em;
+  background: var(--surface-blue);
+  color: var(--blue-dark);
+  font: .91em/1.4 var(--ui, var(--serif));
+  letter-spacing: .015em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.note-rule b { font-weight: 700; }
+.level-notes p { text-align: start; hyphens: manual; text-wrap: pretty; margin: 0; font: 1rem/1.6 var(--reading, var(--serif)); overflow-wrap: anywhere; }
 .level-notes details { border: 0; padding: 0; }
 .level-notes summary { padding: .6rem 0; cursor: pointer; font: 1rem/1.5 var(--serif); }
 .level-notes[data-enhanced] summary { display: none; }
